@@ -31,3 +31,4 @@
   until: >
     (app_health.status | default(-1)) == 200 and
     (app_health.json | default({})).get("status") == "ok"
+
