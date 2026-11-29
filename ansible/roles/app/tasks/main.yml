@@ -19,7 +19,7 @@
     state: started
     restart_policy: unless-stopped
     published_ports:
-      - "127.0.0.1:5001:{{ app_internal_port }}"
+      - "127.0.0.1:{{ app_host_port }}:{{ app_internal_port }}"
 
 - name: Wait for application health
   ansible.builtin.uri:
@@ -31,3 +31,4 @@
   until: >
     (app_health.status | default(-1)) == 200 and
     (app_health.json | default({})).get("status") == "ok"
+
